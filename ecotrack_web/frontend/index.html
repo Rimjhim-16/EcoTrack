@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoTrack — Smart Waste Segregation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">EcoTrack<small>Smart waste segregation</small></div>
+  <div class="who">
+    <form id="loginForm" class="login-box" autocomplete="off">
+      <label for="loginInput" class="sr-only">Login username</label>
+      <input id="loginInput" type="text" placeholder="Username (e.g. demo_user)" maxlength="100">
+      <button id="loginBtn" type="submit">Log in</button>
+    </form>
+    <label for="userSelect">Active user</label>
+    <select id="userSelect"></select>
+    <div class="points"><span id="pointsCount">0</span><small>eco-points</small></div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="upload" class="on">Scan waste</button>
+  <button data-tab="bins">Smart bins</button>
+  <button data-tab="stats">Statistics</button>
+  <button data-tab="history">History</button>
+  <button data-tab="board">Leaderboard</button>
+</nav>
+
+<main>
+  <section id="tab-upload" class="tab on">
+    <div class="split">
+      <div class="panel">
+        <h2>Add a waste photo</h2>
+        <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose or drop an image">
+          <p><strong>Drop an image here</strong> or click to browse</p>
+          <p class="hint">JPG, PNG or WEBP, up to 8 MB</p>
+        </div>
+        <input type="file" id="file" accept=".jpg,.jpeg,.png,.webp" hidden>
+        <div class="row"><button class="btn ghost" id="camBtn" type="button">Use camera</button></div>
+        <img id="preview" alt="Selected waste photo preview" hidden>
+        <div id="msg" class="msg" role="status"></div>
+        <button class="btn" id="analyze" type="button" disabled>Classify waste</button>
+      </div>
+
+      <div class="panel">
+        <h2>Result</h2>
+        <p class="empty" id="resultEmpty">Choose a photo and select “Classify waste” to see the category and the right bin.</p>
+        <div id="result" hidden>
+          <img id="resultImg" alt="Annotated detection result">
+          <div class="row between">
+            <span class="badge" id="catBadge"></span>
+            <span class="earned" id="earned"></span>
+          </div>
+          <div class="conf-label"><span>Confidence</span><b id="confPct"></b></div>
+          <div class="bar"><i id="confBar"></i></div>
+          <div class="bincard" id="binCard"><small>Dispose in</small><strong id="binName"></strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-bins" class="tab">
+    <div class="row between wrap">
+      <h2>Smart bin status <span class="tag">Simulated virtual bins, not physical sensors</span></h2>
+      <button class="btn ghost" id="resetBins" type="button">Reset simulation</button>
+    </div>
+    <div class="grid" id="binGrid"></div>
+  </section>
+
+  <section id="tab-stats" class="tab">
+    <h2>Waste statistics</h2>
+    <div class="cards" id="statCards"></div>
+    <div class="panel"><h3>Items by category</h3><div id="chart" class="chart"></div></div>
+  </section>
+
+  <section id="tab-history" class="tab">
+    <div class="row between wrap">
+      <h2>Waste history</h2>
+      <div class="row">
+        <input type="search" id="hSearch" placeholder="Search user, bin or category" aria-label="Search history">
+        <select id="hCat" aria-label="Filter by category"><option value="">All categories</option></select>
+      </div>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>Photo</th><th>Category</th><th>Confidence</th><th>Bin</th><th>Points</th><th>User</th><th>Time</th></tr></thead>
+      <tbody id="hBody"></tbody>
+    </table></div>
+  </section>
+
+  <section id="tab-board" class="tab">
+    <h2>Leaderboard</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Rank</th><th>User</th><th>Eco-points</th></tr></thead>
+      <tbody id="lBody"></tbody>
+    </table></div>
+  </section>
+</main>
+
+<div id="camModal" class="modal" hidden>
+  <div class="modal-box">
+    <h3>Camera</h3>
+    <video id="video" autoplay playsinline muted></video>
+    <div class="row">
+      <button class="btn" id="snap" type="button">Capture photo</button>
+      <button class="btn ghost" id="camClose" type="button">Close camera</button>
+    </div>
+  </div>
+</div>
+<canvas id="canvas" hidden></canvas>
+<div id="toast" class="toast" role="status"></div>
+<script src="/js/app.js"></script>
+</body>
+</html>

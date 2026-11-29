@@ -8,3 +8,15 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 venv/
+*.pt
+ecotrack_web/static/uploads/
+__pycache__/
+venv/
+raw/
+dataset.zip
+ecotrack_web/backend/uploads/*
+!ecotrack_web/backend/uploads/.gitkeep
+ecotrack_web/frontend/uploads/*
+!ecotrack_web/frontend/uploads/.gitkeep
+__pycache__/
+*.pyc
