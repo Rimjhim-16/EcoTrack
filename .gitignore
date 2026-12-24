@@ -1,22 +1,27 @@
-# Ignore raw datasets, generated datasets, and zip files
+# Python environments and cache
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Datasets and archives
 raw/
 dataset/
 dataset.zip
+*.zip
 
-# Ignore python cache and environment files
-__pycache__/
-*.pyc
-.ipynb_checkpoints/
-venv/
-*.pt
-ecotrack_web/static/uploads/
-__pycache__/
-venv/
-raw/
-dataset.zip
+# Secrets
+.env
+.env.*
+!.env.example
+credentials.json
+secrets.json
+
+# Temporary uploads
 ecotrack_web/backend/uploads/*
 !ecotrack_web/backend/uploads/.gitkeep
+
 ecotrack_web/frontend/uploads/*
 !ecotrack_web/frontend/uploads/.gitkeep
-__pycache__/
-*.pyc

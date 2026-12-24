@@ -1,6 +1,9 @@
 flask
 flask-cors
-ultralytics
 Pillow
 numpy
 mysql-connector-python
+onnxruntime
+
+# Ultralytics/PyTorch are intentionally not required for Windows runtime inference.
+# YOLOv8 is executed through its exported ONNX model using ONNX Runtime.
