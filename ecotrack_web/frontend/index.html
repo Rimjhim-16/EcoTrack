@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102c23">
+  <title>EcoTrack | Smart Waste Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="EcoTrack home">
+      <span class="brand-mark">E</span>
+      <span class="brand-copy"><strong>EcoTrack</strong><small>SMART WASTE SYSTEM</small></span>
+    </a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="tabs" id="tabs" aria-label="Main navigation">
+      <button data-tab="upload" class="on"><span class="nav-icon">⌕</span><span>Scan waste</span></button>
+      <button data-tab="bins"><span class="nav-icon">▤</span><span>Smart bins</span></button>
+      <button data-tab="stats"><span class="nav-icon">▥</span><span>Statistics</span></button>
+      <button data-tab="history"><span class="nav-icon">◷</span><span>Scan history</span></button>
+      <button data-tab="board"><span class="nav-icon">♙</span><span>Leaderboard</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="side-note">
+        <span class="side-note-icon">✳</span>
+        <strong>Small actions matter.</strong>
+        <p>Every correctly sorted item helps build a cleaner tomorrow.</p>
+      </div>
+      <span class="side-version">ECOTRACK · PROJECT DEMO</span>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-heading">
+        <span class="eyebrow">WASTE MANAGEMENT PLATFORM</span>
+        <h1 id="pageTitle">Waste scanner</h1>
+      </div>
+      <div class="topbar-actions">
+        <div class="login-box" id="authControls">
+  <input id="loginInput" type="text"
+         placeholder="Username" maxlength="100"
+         autocomplete="username">
+
+  <input id="passwordInput" type="password"
+         placeholder="Password"
+         autocomplete="current-password">
+
+  <button id="loginBtn" type="button">Log in</button>
+  <button id="signupBtn" type="button">Sign up</button>
+  <button id="logoutBtn" type="button" hidden>Log out</button>
+</div>
+        <div class="user-control">
+  <span class="user-avatar" id="userAvatar">U</span>
+  <div class="user-select-wrap">
+    <label>ACTIVE USER</label>
+    <strong id="activeUsername">Guest</strong>
+  </div>
+</div>
+        <div class="points">
+          <span id="pointsCount">0</span>
+          <small>eco-points</small>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="welcome-strip">
+        <div><span class="eyebrow">ECOTRACK WORKSPACE</span><h2>Make every item count.</h2><p>Identify waste, find the right bin and track your environmental contribution.</p></div>
+        <div class="welcome-chip"><span class="live-dot"></span> Classification system ready</div>
+      </section>
+
+      <section id="tab-upload" class="tab on">
+        <div class="section-heading"><div><span class="eyebrow">AI-POWERED CLASSIFICATION</span><h2>Scan and sort waste</h2><p>Upload a photo or use your camera to identify a waste category.</p></div></div>
+        <div class="split">
+          <div class="panel scan-panel">
+            <div class="panel-heading"><div><span class="step-number">01</span><h3>Upload an image</h3></div><span class="subtle-label">JPG · PNG · WEBP</span></div>
+            <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose or drop an image">
+              <span class="upload-icon">↑</span>
+              <strong>Drag and drop your image</strong>
+              <span>or <u>browse files</u></span>
+              <small>Maximum file size: 8 MB</small>
+            </div>
+            <input type="file" id="file" accept=".jpg,.jpeg,.png,.webp" hidden>
+            <div class="row action-row"><button class="btn ghost" id="camBtn" type="button"><span>◎</span> Use camera</button><button class="btn" id="analyze" type="button" disabled>Classify waste <span>→</span></button></div>
+            <div id="msg" class="msg" role="status"></div>
+            <div class="preview-wrap"><div class="preview-caption">IMAGE PREVIEW</div><img id="preview" alt="Selected waste photo preview" hidden><div id="previewPlaceholder" class="preview-placeholder">Your selected image will appear here</div></div>
+          </div>
+
+          <div class="panel result-panel">
+            <div class="panel-heading"><div><span class="step-number">02</span><h3>Classification result</h3></div><span class="subtle-label">AI ANALYSIS</span></div>
+            <p class="empty result-empty" id="resultEmpty"><span class="result-empty-icon">✳</span><strong>Awaiting an image</strong><span>Once you classify a photo, the detected category and recommended disposal bin will appear here.</span></p>
+            <div id="result" hidden>
+              <div class="result-image-frame"><img id="resultImg" alt="Classification result image"></div>
+              <div class="result-category-row"><div><span class="result-kicker">DETECTED CATEGORY</span><span class="badge" id="catBadge"></span></div><span class="earned" id="earned"></span></div>
+              <div class="confidence-block"><div class="conf-label"><span>Model confidence</span><b id="confPct"></b></div><div class="bar"><i id="confBar"></i></div></div>
+              <div class="bincard" id="binCard"><div class="bin-card-icon">↘</div><div><small>RECOMMENDED DISPOSAL</small><strong id="binName"></strong></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="info-footnote"><span>ⓘ</span> Results are AI-generated recommendations. Check local waste-disposal guidelines where required.</div>
+      </section>
+
+      <section id="tab-bins" class="tab">
+        <div class="section-heading section-heading-row"><div><span class="eyebrow">CAPACITY MONITORING</span><h2>Smart bin overview</h2><p>Monitor simulated fill levels across the five waste categories.</p></div><button class="btn ghost" id="resetBins" type="button">↻ Reset simulation</button></div>
+        <div class="notice"><span>ⓘ</span><span>These are simulated virtual bins for demonstration; they are not connected to physical sensors.</span></div>
+        <div class="grid" id="binGrid"></div>
+      </section>
+
+      <section id="tab-stats" class="tab">
+        <div class="section-heading"><div><span class="eyebrow">PERFORMANCE INSIGHTS</span><h2>Waste analytics</h2><p>A summary of classified waste and Eco-Points generated by the platform.</p></div></div>
+        <div class="cards" id="statCards"></div>
+        <div class="panel chart-panel"><div class="panel-heading"><div><h3>Items by waste category</h3><p>Distribution of recorded classifications</p></div><span class="subtle-label">ALL RECORDED SCANS</span></div><div id="chart" class="chart"></div></div>
+      </section>
+
+      <section id="tab-history" class="tab">
+        <div class="section-heading"><div><span class="eyebrow">ACTIVITY LOG</span><h2>Scan history</h2><p>Review previously classified items and their disposal recommendations.</p></div></div>
+        <div class="panel table-panel">
+          <div class="table-tools"><input type="search" id="hSearch" placeholder="Search user, bin or category" aria-label="Search history"><select id="hCat" aria-label="Filter by category"><option value="">All categories</option></select></div>
+          <div class="scroll"><table><thead><tr><th>IMAGE</th><th>CATEGORY</th><th>CONFIDENCE</th><th>RECOMMENDED BIN</th><th>POINTS</th><th>USER</th><th>DATE & TIME</th></tr></thead><tbody id="hBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="tab-board" class="tab">
+        <div class="section-heading"><div><span class="eyebrow">COMMUNITY IMPACT</span><h2>Eco leaderboard</h2><p>Recognising users who are making sustainable choices.</p></div></div>
+        <div class="panel table-panel"><div class="scroll"><table><thead><tr><th>RANK</th><th>USER</th><th>TOTAL ECO-POINTS</th></tr></thead><tbody id="lBody"></tbody></table></div></div>
+      </section>
+      <footer class="footer"><span>EcoTrack · Smart waste segregation</span><span>Academic project demonstration</span></footer>
+    </main>
+  </div>
+</div>
+
+<div id="camModal" class="modal" hidden><div class="modal-box"><div class="panel-heading"><h3>Capture a waste photo</h3><button class="icon-button" id="camClose" type="button" aria-label="Close camera">×</button></div><video id="video" autoplay playsinline muted></video><div class="row"><button class="btn" id="snap" type="button">Capture photo</button><button class="btn ghost" id="camCloseAlt" type="button">Cancel</button></div></div></div>
+<canvas id="canvas" hidden></canvas>
+<div id="toast" class="toast" role="status"></div>
+<script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+    "architecture": "ViT-B-32",
+    "pretrained": "laion2b_s34b_b79k",
+    "image_size": [
+        224,
+        224
+    ],
+    "classes": [
+        "Plastic",
+        "Paper",
+        "Metal",
+        "Organic",
+        "E-waste",
+        "Glass",
+        "Trash",
+        "Background"
+    ],
+    "background_threshold": 0.8,
+    "prompts_per_class": {
+        "Plastic": 12,
+        "Paper": 12,
+        "Metal": 12,
+        "Organic": 12,
+        "E-waste": 16,
+        "Glass": 12,
+        "Trash": 21,
+        "Background": 8
+    },
+    "embedding_shape": [
+        8,
+        512
+    ]
+}
